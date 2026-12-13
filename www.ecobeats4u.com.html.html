@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoBeats — Charges as you groove, fits as you move! | www.ecobeats4u.com</title>
+
+  <link rel="icon" type="image/png" href="logo.png.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              DEFAULT: '#2A7352',
+              dark: '#1E563D',
+              deep: '#153F2C',
+              leaf: '#38A169',
+              mint: '#68D391',
+            },
+            midnight: {
+              bg: '#0F1915',
+              card: '#16241E',
+              border: '#243A31',
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 28s linear infinite',
+            'spin-reverse-slow': 'spinReverse 36s linear infinite',
+            'float': 'floatY 5s ease-in-out infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            floatY: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F4EB;
+      background-image:
+        radial-gradient(at 12% 14%, rgba(243, 221, 228, 0.92) 0px, transparent 52%),
+        radial-gradient(at 86% 18%, rgba(214, 232, 240, 0.95) 0px, transparent 55%),
+        radial-gradient(at 18% 85%, rgba(214, 232, 240, 0.90) 0px, transparent 52%),
+        radial-gradient(at 84% 82%, rgba(243, 221, 228, 0.85) 0px, transparent 50%),
+        linear-gradient(135deg, #F3DDE4 0%, #F7F4EB 48%, #D6E8F0 100%);
+      background-attachment: fixed;
+      color: #163024;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    html.dark body {
+      background-color: #0F1915;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(42, 115, 82, 0.22) 0px, transparent 52%),
+        radial-gradient(at 85% 20%, rgba(28, 68, 56, 0.28) 0px, transparent 55%),
+        radial-gradient(at 50% 85%, rgba(20, 46, 36, 0.45) 0px, transparent 60%),
+        linear-gradient(135deg, #0D1612 0%, #0F1915 50%, #12201A 100%);
+      color: #F0F5F2;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    html.dark .grain-overlay {
+      opacity: 0.06;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eco-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(42, 115, 82, 0.16);
+      box-shadow: 0 12px 32px -10px rgba(30, 86, 61, 0.08);
+    }
+    html.dark .eco-card {
+      background: rgba(22, 36, 30, 0.78);
+      border: 1px solid rgba(104, 211, 145, 0.16);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-white overflow-x-hidden">
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#F7F4EB]/80 dark:bg-[#0F1915]/85 border-b border-forest/15 dark:border-forest-mint/15 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <img src="logo.png.png" alt="EcoBeats Logo" class="w-10 h-10 rounded-full object-cover">
+        </div>
+        <span class="font-display font-bold text-2xl sm:text-[26px] tracking-tight text-forest dark:text-forest-mint lowercase">
+          ecobeats
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#1E4433] dark:text-[#D5E5DC]">
+        <a href="#intro" class="hover:text-forest dark:hover:text-forest-mint transition-colors">How It Works</a>
+        <a href="#features" class="hover:text-forest dark:hover:text-forest-mint transition-colors">Features</a>
+        <a href="#showcase" class="hover:text-forest dark:hover:text-forest-mint transition-colors">Customize</a>
+        <a href="#tiktok-campaign" class="hover:text-forest dark:hover:text-forest-mint transition-colors">TikTok</a>
+        <a href="#pricing" class="hover:text-forest dark:hover:text-forest-mint transition-colors">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle Light and Dark Mode"
+          class="p-2.5 rounded-full eco-card text-forest dark:text-forest-mint hover:scale-105 active:scale-95 transition-all"
+        >
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a
+          href="#pricing"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-forest hover:bg-forest-dark dark:bg-forest-leaf dark:hover:bg-forest text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-forest/20 hover:shadow-lg transition-all"
+        >
+          <span>Get your EcoBeats</span>
+          <svg class="w-4 h-4 hidden sm:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full eco-card text-xs font-bold uppercase tracking-widest text-forest dark:text-forest-mint">
+              <span class="w-2 h-2 rounded-full bg-forest-leaf animate-pulse"></span>
+              <span>Sound-Powered Sustainable Audio</span>
+            </div>
+
+            <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tight text-forest dark:text-forest-mint mb-4 flex items-center justify-center lg:justify-start flex-nowrap whitespace-nowrap">
+              <span>EC</span>
+              <img
+                src="logo.png.png"
+                alt="EcoBeats Emblem"
+                class="inline-block w-16 h-16 md:w-24 md:h-24 rounded-full object-cover mx-2 -translate-y-2 flex-shrink-0"
+              >
+              <span>BEATS</span>
+            </h1>
+
+            <p class="font-display font-bold uppercase text-2xl sm:text-3xl xl:text-4xl text-[#3E855F] dark:text-[#86EFAC] tracking-wide leading-tight max-w-xl mx-auto lg:mx-0">
+              “CHARGES AS YOU GROOVE, FITS AS YOU MOVE!”
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold eco-card text-forest dark:text-forest-mint">
+                100% Bioplastic
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold eco-card text-forest dark:text-forest-mint">
+                Sound-Powered Charging
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold eco-card text-forest dark:text-forest-mint">
+                Waterproof &amp; Sweatproof
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold eco-card text-forest dark:text-forest-mint">
+                AI Self-Adjusting Fit
+              </span>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a
+                href="#pricing"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-forest hover:bg-forest-dark dark:bg-forest-leaf dark:hover:bg-forest text-white font-bold text-base shadow-lg shadow-forest/25 hover:-translate-y-0.5 transition-all"
+              >
+                <span>Get your EcoBeats</span>
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="copyDomain()"
+                title="Click to copy www.ecobeats4u.com"
+                class="w-full sm:w-auto group inline-flex items-center justify-between gap-4 pl-5 pr-2 py-2 rounded-full bg-forest dark:bg-[#1A4B35] text-white shadow-md hover:bg-forest-dark transition-all"
+              >
+                <span class="text-sm sm:text-base font-medium tracking-wide text-white/95">www.ecobeats4u.com</span>
+                <span class="w-8 h-8 rounded-full bg-white text-forest flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex items-center justify-center reveal">
+            <div class="relative w-[310px] h-[310px] sm:w-[430px] sm:h-[430px] xl:w-[490px] xl:h-[490px] flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-forest/50 dark:border-forest-mint/45 animate-spin-slow pointer-events-none"></div>
+              <div class="absolute inset-5 sm:inset-7 rounded-full border-[1.5px] border-forest/75 dark:border-forest-mint/65 animate-spin-reverse-slow pointer-events-none"></div>
+
+              <div
+                class="hidden sm:block absolute -left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full shadow-lg z-20 animate-float"
+                style="background: linear-gradient(135deg, #3B82A6 0%, #48BB78 100%);"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative w-[245px] h-[245px] sm:w-[345px] sm:h-[345px] xl:w-[395px] xl:h-[395px] rounded-full overflow-hidden shadow-2xl border-4 border-white/80 dark:border-forest-mint/30 bg-[#E7EEF0] z-10">
+                <img
+                  src="Project Work - EcoBeats.jpg"
+                  alt="EcoBeats Wireless Earbuds"
+                  class="w-full h-full object-cover"
+                  style="object-position: 100% 50%; transform: scale(1.35) translateY(-3%);"
+                >
+              </div>
+
+              <div class="absolute -top-2 right-2 sm:top-4 sm:right-0 z-20 px-3.5 py-2 rounded-full eco-card shadow-lg flex items-center gap-2 text-xs sm:text-sm font-bold text-forest dark:text-forest-mint animate-float">
+                <span class="w-2.5 h-2.5 rounded-full bg-forest-leaf"></span>
+                <span>Small design to be lighter</span>
+              </div>
+
+              <div class="absolute -bottom-2 left-2 sm:bottom-5 sm:left-0 z-20 px-3.5 py-2 rounded-full eco-card shadow-lg flex items-center gap-2 text-xs sm:text-sm font-bold text-forest dark:text-forest-mint">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#3B82A6]"></span>
+                <span>Adjusts itself to fit your ear</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTRO SECTION
+    ========================================================== -->
+    <section id="intro" class="py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="eco-card rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden">
+          <span class="inline-block px-3 py-1 rounded-full bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint font-bold text-xs uppercase tracking-wider mb-3">
+            Sound-to-Energy Innovation
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-4xl text-forest dark:text-forest-mint tracking-tight mb-4">
+            The Earbuds That Power Themselves
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2] max-w-2xl mx-auto">
+            EcoBeats converts sound waves from your music, podcasts, and calls directly into battery power. No cables, no disposable batteries—just sustainable, AI-fitted audio that recharges the more you listen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FIVE FEATURE CARDS
+    ========================================================== -->
+    <section id="features" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full eco-card text-forest dark:text-forest-mint font-bold text-xs uppercase tracking-widest mb-3">
+            Engineered for You &amp; The Planet
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl text-forest dark:text-forest-mint tracking-tight">
+            Why EcoBeats Stands Out
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <article class="eco-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center mb-4 font-display font-bold text-lg">01</div>
+              <h3 class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint mb-2">
+                Self-Charging Sound Tech
+              </h3>
+              <p class="text-sm leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+                Captures audio vibrations and converts them into electricity in real time, eliminating constant wall charging and single-use battery waste.
+              </p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-forest/15 dark:border-forest-mint/15 text-xs font-bold text-forest dark:text-forest-mint">
+              The more you listen, the more they charge.
+            </p>
+          </article>
+
+          <article class="eco-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center mb-4 font-display font-bold text-lg">02</div>
+              <h3 class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint mb-2">
+                AI-Powered Perfect Fit
+              </h3>
+              <p class="text-sm leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+                Analyzes your ear shape and automatically adapts for a secure, zero-pressure fit during workouts, commutes, or long study sessions.
+              </p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-forest/15 dark:border-forest-mint/15 text-xs font-bold text-forest dark:text-forest-mint">
+              Custom-molded comfort without ear fatigue.
+            </p>
+          </article>
+
+          <article class="eco-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center mb-4 font-display font-bold text-lg">03</div>
+              <h3 class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint mb-2">
+                Low-Energy Noise Cancellation
+              </h3>
+              <p class="text-sm leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+                AI-driven ambient noise control blocks distractions while using a fraction of the power consumed by conventional ANC earbuds.
+              </p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-forest/15 dark:border-forest-mint/15 text-xs font-bold text-forest dark:text-forest-mint">
+              Crystal-clear focus without draining power.
+            </p>
+          </article>
+
+          <article class="eco-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center mb-4 font-display font-bold text-lg">04</div>
+              <h3 class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint mb-2">
+                Waterproof &amp; Everyday Tough
+              </h3>
+              <p class="text-sm leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+                Built to handle sweat, rain, and pool splashes with a sleek, lightweight shell engineered for daily durability.
+              </p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-forest/15 dark:border-forest-mint/15 text-xs font-bold text-forest dark:text-forest-mint">
+              Ready for rain, gym sessions, and outdoor runs.
+            </p>
+          </article>
+
+          <article class="eco-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center mb-4 font-display font-bold text-lg">05</div>
+              <h3 class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint mb-2">
+                100% Biodegradable Bioplastics
+              </h3>
+              <p class="text-sm leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+                Crafted from renewable cornstarch and sugarcane bioplastics instead of petroleum plastics—keeping electronic waste out of landfills without sacrificing acoustic performance.
+              </p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-forest/15 dark:border-forest-mint/15 text-xs font-bold text-forest dark:text-forest-mint">
+              Zero petroleum plastics. Built for a cleaner planet.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PRODUCT SHOWCASE & PERSONALIZATION STUDIO
+    ========================================================== -->
+    <section id="showcase" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full eco-card text-forest dark:text-forest-mint font-bold text-xs uppercase tracking-widest mb-3">
+            Colors &amp; Engraving
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl text-forest dark:text-forest-mint tracking-tight">
+            Make EcoBeats Uniquely Yours
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#1E3B2D] dark:text-[#DCEAE2]">
+            Choose a classic base color or mix and match your case, earbuds, and custom engraving.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+          <div class="lg:col-span-5 eco-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-display font-bold uppercase text-xl text-forest dark:text-forest-mint">
+                  Base Editions
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint">
+                  €75
+                </span>
+              </div>
+
+              <div class="rounded-2xl overflow-hidden border border-forest/15 dark:border-forest-mint/15 shadow-md aspect-video bg-[#E7EEF0]">
+                <img
+                  src="Project Work - EcoBeats.jpg"
+                  alt="EcoBeats Cloud White and Midnight Black versions side by side"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mt-5">
+                <div class="rounded-2xl p-3.5 bg-white/75 dark:bg-[#0F1915]/70 border border-forest/15">
+                  <div class="flex items-center gap-2 font-bold text-sm text-forest dark:text-forest-mint">
+                    <span class="w-4 h-4 rounded-full bg-[#F4F6F8] border border-gray-300"></span>
+                    <span>Cloud White</span>
+                  </div>
+                  <p class="text-xs mt-1 text-[#2C4B3B] dark:text-[#B9D1C4]">Matte bioplastic shell with soft grey interior.</p>
+                </div>
+
+                <div class="rounded-2xl p-3.5 bg-white/75 dark:bg-[#0F1915]/70 border border-forest/15">
+                  <div class="flex items-center gap-2 font-bold text-sm text-forest dark:text-forest-mint">
+                    <span class="w-4 h-4 rounded-full bg-[#181C20] border border-gray-600"></span>
+                    <span>Midnight Black</span>
+                  </div>
+                  <p class="text-xs mt-1 text-[#2C4B3B] dark:text-[#B9D1C4]">Sleek stealth finish for everyday commutes.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-forest/15 dark:border-forest-mint/15 flex items-center justify-between text-xs font-semibold text-forest dark:text-forest-mint">
+              <span>Ultra-lightweight build</span>
+              <span>Self-adjusting ear fit</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 eco-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider">
+                  Personalization Studio
+                </span>
+                <h3 class="font-display font-bold uppercase text-2xl sm:text-3xl text-forest dark:text-forest-mint mt-2">
+                  Customize Your Case &amp; Earbuds
+                </h3>
+              </div>
+              <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint">
+                Personalized Edition — €85
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-6 rounded-2xl bg-white/65 dark:bg-[#0F1915]/75 border border-forest/15 dark:border-forest-mint/15 p-6 flex flex-col items-center justify-center relative">
+                <svg id="customizer-svg" viewBox="0 0 260 220" class="w-full max-w-[240px] h-auto drop-shadow-md" aria-label="Custom EcoBeats Preview">
+                  <rect id="svg-case-body" x="35" y="95" width="115" height="92" rx="28" fill="#F4F6F8" stroke="#2A7352" stroke-width="3" />
+                  <path id="svg-case-lid" d="M35 98 C35 42, 150 42, 150 98 Z" fill="#E6EAEE" stroke="#2A7352" stroke-width="3" />
+                  <ellipse cx="92.5" cy="102" rx="48" ry="14" fill="#3B4752" />
+                  <circle id="svg-case-bud-l" cx="74" cy="100" r="10" fill="#2A7352" />
+                  <circle id="svg-case-bud-r" cx="111" cy="100" r="10" fill="#2A7352" />
+                  <text id="svg-monogram" x="92.5" y="152" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="20" fill="#2A7352" letter-spacing="2">
+                    ECO
+                  </text>
+
+                  <g transform="translate(175, 110)">
+                    <circle cx="32" cy="30" r="30" fill="none" stroke="#2A7352" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <circle id="svg-hero-bud" cx="32" cy="30" r="22" fill="#2A7352" stroke="#1E563D" stroke-width="2.5" />
+                    <circle cx="32" cy="30" r="8" fill="#FFFFFF" fill-opacity="0.3" />
+                    <path id="svg-hero-bud-tip" d="M12 24 C4 24, 4 36, 12 36 Z" fill="#1E563D" />
+                  </g>
+                </svg>
+                <span class="mt-2 text-xs font-semibold text-forest dark:text-forest-mint">
+                  Live Finish &amp; Engraving Preview
+                </span>
+              </div>
+
+              <div class="md:col-span-6 space-y-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-forest dark:text-forest-mint mb-2">
+                    1. Charging Box Color: <span id="case-color-label" class="font-normal">Cloud White</span>
+                  </label>
+                  <div class="flex flex-wrap gap-2.5" id="case-swatches">
+                    <button type="button" data-color="#F4F6F8" data-lid="#E2E7EC" data-name="Cloud White" class="swatch-btn w-8 h-8 rounded-full border-2 border-forest ring-2 ring-forest/40" style="background:#F4F6F8" title="Cloud White"></button>
+                    <button type="button" data-color="#1E242B" data-lid="#2D353F" data-name="Midnight Black" class="swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#1E242B" title="Midnight Black"></button>
+                    <button type="button" data-color="#2A7352" data-lid="#388E67" data-name="Forest Sage" class="swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#2A7352" title="Forest Sage"></button>
+                    <button type="button" data-color="#A8D5E5" data-lid="#C1E3EF" data-name="Pastel Sky" class="swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#A8D5E5" title="Pastel Sky"></button>
+                    <button type="button" data-color="#E8B4C4" data-lid="#F2CBD7" data-name="Blush Berry" class="swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#E8B4C4" title="Blush Berry"></button>
+                    <button type="button" data-color="#EFE6C8" data-lid="#F6F0DA" data-name="Sunlit Cream" class="swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#EFE6C8" title="Sunlit Cream"></button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-forest dark:text-forest-mint mb-2">
+                    2. Earbuds Color: <span id="bud-color-label" class="font-normal">Forest Sage</span>
+                  </label>
+                  <div class="flex flex-wrap gap-2.5" id="bud-swatches">
+                    <button type="button" data-color="#2A7352" data-name="Forest Sage" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-forest ring-2 ring-forest/40" style="background:#2A7352" title="Forest Sage"></button>
+                    <button type="button" data-color="#F4F6F8" data-name="Cloud White" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-gray-300" style="background:#F4F6F8" title="Cloud White"></button>
+                    <button type="button" data-color="#1E242B" data-name="Midnight Black" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#1E242B" title="Midnight Black"></button>
+                    <button type="button" data-color="#A8D5E5" data-name="Pastel Sky" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#A8D5E5" title="Pastel Sky"></button>
+                    <button type="button" data-color="#E8B4C4" data-name="Blush Berry" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#E8B4C4" title="Blush Berry"></button>
+                    <button type="button" data-color="#EFE6C8" data-name="Sunlit Cream" class="bud-swatch-btn w-8 h-8 rounded-full border-2 border-white/70" style="background:#EFE6C8" title="Sunlit Cream"></button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="monogram-input" class="block text-xs font-bold uppercase tracking-wider text-forest dark:text-forest-mint mb-1.5">
+                    3. Case Engraving (Max 5 chars)
+                  </label>
+                  <input
+                    id="monogram-input"
+                    type="text"
+                    maxlength="5"
+                    value="ECO"
+                    placeholder="YOURS"
+                    class="w-full px-4 py-2.5 rounded-full bg-white/85 dark:bg-[#0F1915] border border-forest/25 dark:border-forest-mint/30 text-sm font-bold uppercase tracking-widest text-forest dark:text-forest-mint focus:outline-none focus:ring-2 focus:ring-forest"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-forest/15 dark:border-forest-mint/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="text-xs text-[#2C4B3B] dark:text-[#B9D1C4]">
+                100% biodegradable cornstarch &amp; sugarcane bioplastics.
+              </p>
+              <button
+                type="button"
+                onclick="openOrderModal('Personalized Edition (€85)')"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-forest hover:bg-forest-dark dark:bg-forest-leaf text-white font-bold text-xs sm:text-sm transition-all"
+              >
+                Reserve Custom Combo — €85
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. OFFICIAL TIKTOK CAMPAIGN VIDEO
+    ========================================================== -->
+    <section id="tiktok-campaign" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="eco-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+          <div class="md:col-span-7 space-y-4 text-center md:text-left">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint font-bold text-xs uppercase tracking-widest">
+              Official Campaign • @ecobeats4u
+            </span>
+            <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl text-forest dark:text-forest-mint tracking-tight">
+              EcoBeats in Motion
+            </h2>
+            <p class="text-base leading-relaxed text-[#1E3B2D] dark:text-[#DCEAE2]">
+              Watch how EcoBeats stays locked in and charges with every beat—whether you are dancing, playing tennis, swimming, or running in the rain.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2 text-xs font-bold text-forest dark:text-forest-mint">
+              <span class="px-3 py-1.5 rounded-full bg-white/70 dark:bg-[#0F1915]/70 border border-forest/15">#EcoBeats</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/70 dark:bg-[#0F1915]/70 border border-forest/15">#ChargesAsYouGroove</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/70 dark:bg-[#0F1915]/70 border border-forest/15">#SustainableAudio</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex justify-center">
+            <div class="w-full max-w-[290px] rounded-3xl overflow-hidden bg-black border-2 border-forest dark:border-forest-mint/50 shadow-2xl aspect-[9/16] relative">
+              <video
+                src="Vídeo Tiktok final.mp4"
+                controls
+                playsinline
+                preload="metadata"
+                class="w-full h-full object-cover"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PRICING SECTION (€75 BASE COLORS & €85 PERSONALIZED)
+    ========================================================== -->
+    <section id="pricing" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full eco-card text-forest dark:text-forest-mint font-bold text-xs uppercase tracking-widest mb-3">
+            Simple Pricing
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl text-forest dark:text-forest-mint tracking-tight">
+            Choose Your EcoBeats
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#1E3B2D] dark:text-[#DCEAE2]">
+            Same self-charging sound and AI fit. Pick your finish.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          <div class="eco-card rounded-3xl p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-forest dark:text-forest-mint bg-forest/10 dark:bg-forest-mint/15 px-3 py-1 rounded-full">
+                Classic
+              </span>
+              <h3 class="font-display font-bold uppercase text-2xl text-forest dark:text-forest-mint mt-4">
+                Base Colors
+              </h3>
+              <div class="mt-2 flex items-baseline">
+                <span class="font-display font-bold text-5xl text-[#163024] dark:text-white">€75</span>
+                <span class="ml-2 text-sm text-[#2C4B3B] dark:text-[#B9D1C4]">/ pair</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#F4F6F8] border border-gray-300" title="Cloud White"></span>
+                <span class="w-5 h-5 rounded-full bg-[#181C20] border border-gray-600" title="Midnight Black"></span>
+                <span class="w-5 h-5 rounded-full bg-[#2A7352] border border-forest" title="Forest Sage"></span>
+                <span class="text-xs font-medium text-[#2C4B3B] dark:text-[#B9D1C4] ml-1">Signature finishes</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-[#1E3B2D] dark:text-[#DCEAE2]">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-forest/15 text-forest dark:text-forest-mint flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>Self-charging sound-to-energy tech</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-forest/15 text-forest dark:text-forest-mint flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>AI self-adjusting lightweight fit</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-forest/15 text-forest dark:text-forest-mint flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>100% biodegradable bioplastic shell</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="openOrderModal('Base Colors (€75)')"
+              class="mt-8 w-full py-3.5 px-4 rounded-full border-2 border-forest dark:border-forest-mint text-forest dark:text-forest-mint font-bold text-sm hover:bg-forest hover:text-white dark:hover:bg-forest-leaf dark:hover:text-white transition-all"
+            >
+              Select Base Colors — €75
+            </button>
+          </div>
+
+          <div class="rounded-3xl bg-forest dark:bg-[#163628] text-white p-8 shadow-xl flex flex-col justify-between relative">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-forest bg-[#B7F4D0] px-3 py-1 rounded-full">
+                Custom Edition
+              </span>
+              <h3 class="font-display font-bold uppercase text-2xl mt-4">
+                Personalized
+              </h3>
+              <div class="mt-2 flex items-baseline">
+                <span class="font-display font-bold text-5xl">€85</span>
+                <span class="ml-2 text-sm text-white/80">/ pair</span>
+              </div>
+
+              <p class="mt-5 text-xs text-[#B7F4D0] font-medium">
+                Mix any case &amp; earbud colors plus custom engraving.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-white/95">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-white/20 text-[#B7F4D0] flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>Custom case &amp; earbud color combination</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-white/20 text-[#B7F4D0] flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>Laser-engraved initials or name (up to 5 chars)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-white/20 text-[#B7F4D0] flex items-center justify-center text-xs font-bold">✓</span>
+                  <span>All self-charging, AI fit &amp; waterproof features</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="openOrderModal('Personalized Edition (€85)')"
+              class="mt-8 w-full py-3.5 px-4 rounded-full bg-white text-forest hover:bg-[#F7F4EB] font-extrabold text-sm shadow-md transition-all"
+            >
+              Get Personalized — €85
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CLOSING CALL TO ACTION
+    ========================================================== -->
+    <section id="cta" class="py-12 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-[2.25rem] bg-forest dark:bg-[#163628] text-white p-8 sm:p-12 lg:p-14 shadow-2xl relative overflow-hidden">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-3xl">
+            <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-tight leading-none mb-4">
+              Upgrade to EcoBeats Today
+            </h2>
+            <p class="text-base sm:text-lg text-white/90 leading-relaxed mb-7">
+              Limitless music without limits on sustainability. Experience self-charging audio, AI-powered comfort, and 100% biodegradable materials.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <a
+                href="#pricing"
+                class="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-white text-forest hover:bg-[#F7F4EB] font-extrabold text-base shadow-xl hover:-translate-y-0.5 transition-all"
+              >
+                Get your EcoBeats
+              </a>
+              <button
+                type="button"
+                onclick="copyDomain()"
+                class="w-full sm:w-auto px-6 py-4 rounded-full border-2 border-white/40 hover:border-white text-white font-bold text-sm sm:text-base transition-all"
+              >
+                Share www.ecobeats4u.com
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER
+  ========================================================== -->
+  <footer class="border-t border-forest/15 dark:border-forest-mint/15 py-12 bg-white/40 dark:bg-[#0B1310]/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img
+            src="logo.png.png"
+            alt="EcoBeats Logo"
+            style="width: 40px; height: 40px; object-fit: cover; border-radius: 9999px; flex-shrink: 0;"
+          >
+          <div>
+            <span class="font-display font-bold text-2xl text-forest dark:text-forest-mint lowercase block leading-none">
+              ecobeats
+            </span>
+            <span class="text-xs text-[#2C4B3B] dark:text-[#B9D1C4]">
+              Charges as you groove, fits as you move!
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="copyDomain()"
+          class="inline-flex items-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-forest text-white text-sm font-semibold shadow-sm hover:bg-forest-dark transition-colors"
+        >
+          <span>www.ecobeats4u.com</span>
+          <span class="w-7 h-7 rounded-full bg-white text-forest flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <a href="#tiktok-campaign" aria-label="EcoBeats TikTok" class="w-10 h-10 rounded-full eco-card flex items-center justify-center text-forest dark:text-forest-mint hover:scale-105 transition-transform" title="TikTok (@ecobeats4u)">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+          </a>
+          <a href="#top" aria-label="EcoBeats Instagram" class="w-10 h-10 rounded-full eco-card flex items-center justify-center text-forest dark:text-forest-mint hover:scale-105 transition-transform" title="Instagram (@ecobeats4u)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#top" aria-label="EcoBeats YouTube" class="w-10 h-10 rounded-full eco-card flex items-center justify-center text-forest dark:text-forest-mint hover:scale-105 transition-transform" title="YouTube (@ecobeats4u)">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-forest/10 dark:border-forest-mint/10 text-center text-xs text-[#2C4B3B] dark:text-[#9DB8AA]">
+        © 2026 EcoBeats (www.ecobeats4u.com). Sustainable, self-charging audio built for the future.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PREORDER MODAL
+  ========================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="eco-card bg-[#F7F4EB] dark:bg-[#16241E] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeOrderModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-forest/10 dark:bg-forest-mint/15 text-forest dark:text-forest-mint flex items-center justify-center font-bold"
+      >
+        X
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider mb-3">
+        Order Reservation
+      </span>
+      <h3 class="font-display font-bold uppercase text-3xl text-forest dark:text-forest-mint">
+        Get Your EcoBeats
+      </h3>
+      <p id="modal-selection-summary" class="mt-2 text-sm text-[#1E3B2D] dark:text-[#DCEAE2]">
+        Selected Edition: Base Colors (€75)
+      </p>
+
+      <form onsubmit="handlePreorderSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label for="preorder-email" class="block text-xs font-bold uppercase tracking-wider text-forest dark:text-forest-mint mb-1.5">
+            Your Email Address
+          </label>
+          <input
+            id="preorder-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-full bg-white dark:bg-[#0F1915] border border-forest/25 dark:border-forest-mint/30 text-sm focus:outline-none focus:ring-2 focus:ring-forest"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-dark dark:bg-forest-leaf text-white font-bold text-sm shadow-lg transition-all"
+        >
+          Confirm Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-forest text-white text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+  >
+    Copied www.ecobeats4u.com to clipboard!
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script>
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    if (
+      localStorage.getItem('ecobeats-theme') === 'dark' ||
+      (!localStorage.getItem('ecobeats-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    ) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('ecobeats-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    let selectedCaseName = 'Cloud White';
+    let selectedBudName = 'Forest Sage';
+
+    const caseBody = document.getElementById('svg-case-body');
+    const caseLid = document.getElementById('svg-case-lid');
+    const monogramText = document.getElementById('svg-monogram');
+    const caseColorLabel = document.getElementById('case-color-label');
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('ring-2', 'ring-forest/40', 'border-forest'));
+        btn.classList.add('ring-2', 'ring-forest/40', 'border-forest');
+
+        const color = btn.dataset.color;
+        const lid = btn.dataset.lid;
+        selectedCaseName = btn.dataset.name;
+        caseColorLabel.textContent = selectedCaseName;
+
+        caseBody.setAttribute('fill', color);
+        caseLid.setAttribute('fill', lid);
+        monogramText.setAttribute('fill', selectedCaseName === 'Midnight Black' ? '#68D391' : '#2A7352');
+      });
+    });
+
+    const caseBudL = document.getElementById('svg-case-bud-l');
+    const caseBudR = document.getElementById('svg-case-bud-r');
+    const heroBud = document.getElementById('svg-hero-bud');
+    const budColorLabel = document.getElementById('bud-color-label');
+
+    document.querySelectorAll('.bud-swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bud-swatch-btn').forEach((b) => b.classList.remove('ring-2', 'ring-forest/40', 'border-forest'));
+        btn.classList.add('ring-2', 'ring-forest/40', 'border-forest');
+
+        const color = btn.dataset.color;
+        selectedBudName = btn.dataset.name;
+        budColorLabel.textContent = selectedBudName;
+
+        caseBudL.setAttribute('fill', color);
+        caseBudR.setAttribute('fill', color);
+        heroBud.setAttribute('fill', color);
+      });
+    });
+
+    const monogramInput = document.getElementById('monogram-input');
+    monogramInput.addEventListener('input', (e) => {
+      const val = e.target.value.toUpperCase().trim();
+      monogramText.textContent = val || 'ECO';
+    });
+
+    function openOrderModal(tierLabel) {
+      const summary = document.getElementById('modal-selection-summary');
+      const engrave = (monogramInput.value.toUpperCase().trim() || 'ECO');
+      if (tierLabel && tierLabel.includes('Personalized')) {
+        summary.textContent = `Selected: Personalized Edition (€85) — ${selectedCaseName} Box + ${selectedBudName} Earbuds (Engraving: "${engrave}")`;
+      } else {
+        summary.textContent = `Selected: ${tierLabel || 'Base Colors (€75)'}`;
+      }
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handlePreorderSubmit(e) {
+      e.preventDefault();
+      closeOrderModal();
+      showToast('Reservation confirmed! Check your inbox for your EcoBeats order details.');
+    }
+
+    function copyDomain() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('https://www.ecobeats4u.com').catch(() => {});
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'https://www.ecobeats4u.com';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      showToast('Copied www.ecobeats4u.com to clipboard!');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
